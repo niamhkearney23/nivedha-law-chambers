@@ -40,6 +40,7 @@
 </script>
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" as="image" href="img/hero-1200.webp" imagesrcset="img/hero-720.webp 720w, img/hero-1200.webp 1200w" imagesizes="(max-width: 1000px) 100vw, 40vw" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,10 +54,14 @@
   --faint: #8a8a84;
   --rule:  #dadad6;
   --red:   #b02418;
-  --wrap:  1160px;
+  --red-l: #cb4639;
+  --wrap:  1240px;
+  --gut:   48px;
+  --head:  80px;
+  --ease:  cubic-bezier(.2,.7,.2,1);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 16px); }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -64,380 +69,370 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .serif { font-family: 'EB Garamond', Georgia, serif; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 48px; }
-.label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+.label { font-size: 10.5px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; }
 .label-red { color: var(--red); }
-.section { padding: 112px 0; border-top: 1px solid var(--rule); }
-.section-head {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 48px;
-  margin-bottom: 64px;
-}
-.section-title {
-  font-size: 44px;
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -1.6px;
-}
-.section-intro {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 23px;
-  line-height: 1.45;
-  color: var(--body);
-  max-width: 620px;
-  margin-top: 18px;
-}
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; z-index: 100; }
+.skip:focus { left: 16px; top: 12px; }
 
-/* TOP BAR */
+/* ---------- TOP BAR + HEADER ---------- */
 .topbar { border-bottom: 1px solid var(--rule); }
-.topbar .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 38px;
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 38px; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
 .topbar a:hover { color: var(--ink); }
 .topbar-contact { display: flex; gap: 28px; }
-
-/* HEADER */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(248,248,247,0.96);
-  backdrop-filter: blur(6px);
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(248,248,247,.94);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
+  transition: box-shadow .4s var(--ease);
 }
-header .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 72px;
-}
+header.site.scrolled { box-shadow: 0 12px 30px -22px rgba(25,25,27,.45); }
+header.site .wrap { display: flex; justify-content: space-between; align-items: center; height: var(--head); }
 .logo { display: flex; align-items: center; gap: 16px; }
-.logo-img { height: 56px; width: auto; display: block; }
-.logo-text { border-left: 1px solid var(--rule); padding-left: 16px; font-size: 12.5px; font-weight: 600; line-height: 1.3; letter-spacing: .1px; }
+.logo img { height: 58px; width: auto; }
+.logo-text { border-left: 1px solid var(--rule); padding-left: 16px; font-size: 13px; font-weight: 600; line-height: 1.3; }
 .logo-text small { display: block; font-size: 9px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-nav { display: flex; align-items: center; gap: 34px; }
-nav a {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--body);
-  transition: color .2s;
-}
-nav a:hover { color: var(--red); }
-nav a.nav-btn {
-  border: 1px solid var(--ink);
-  padding: 9px 18px;
-  color: var(--ink);
-  transition: background .2s, color .2s;
-}
-nav a.nav-btn:hover { background: var(--ink); color: var(--paper); }
+.mainnav { display: flex; align-items: center; gap: 34px; }
+.mainnav a { font-size: 13.5px; font-weight: 500; color: var(--body); position: relative; padding: 6px 0; }
+.mainnav a:not(.nav-btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.mainnav a:not(.nav-btn):hover::after { transform: scaleX(1); }
+.nav-btn { border: 1px solid var(--ink); padding: 10px 20px !important; color: var(--ink) !important; transition: background .3s var(--ease), color .3s var(--ease); }
+.nav-btn:hover { background: var(--ink); color: var(--paper) !important; }
+.subnav { display: none; }
 
-/* HERO */
-.hero { padding: 104px 0 96px; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 72px;
-  align-items: end;
-}
-.hero h1 {
-  font-size: 74px;
-  line-height: 1.02;
-  font-weight: 500;
-  letter-spacing: -3.4px;
-  margin: 30px 0 30px;
-}
-.hero h1 em {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -2px;
-}
-.hero h1 .dot { color: var(--red); }
-.hero-rule { width: 56px; border: 0; border-top: 3px solid var(--red); margin-bottom: 26px; }
-.hero-lede {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 25px;
-  line-height: 1.38;
-  color: var(--body);
-  max-width: 560px;
-}
-.hero-actions { display: flex; gap: 28px; align-items: center; margin-top: 44px; }
-.btn {
-  display: inline-block;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  padding: 16px 28px;
-  transition: background .2s;
-}
+/* ---------- BUTTONS ---------- */
+.btn { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 17px 28px; transition: background .35s var(--ease); }
+.btn .arr { display: inline-block; transition: transform .35s var(--ease); }
 .btn:hover { background: var(--red); }
-.link-arrow {
-  font-size: 13px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 3px;
-  transition: color .2s, border-color .2s;
-}
-.link-arrow:hover { color: var(--red); border-color: var(--red); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-light { background: var(--paper); color: var(--ink); }
+.btn-light:hover { background: #fff; color: var(--red); }
+.ulink { position: relative; font-size: 13.5px; font-weight: 500; padding-bottom: 4px; }
+.ulink::after { content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: currentColor; opacity: .35; }
+.ulink::before { content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); z-index: 1; }
+.ulink:hover::before { transform: scaleX(1); }
 
-.hero-card { background: var(--ink); color: var(--paper); padding: 38px 36px 34px; }
-.hero-card .label { color: #a5a5a0; margin-bottom: 26px; }
-.hero-card ol { list-style: none; }
-.hero-card li {
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  padding: 18px 0;
-  border-top: 1px solid #333335;
-}
-.hero-card li:first-child { border-top: 0; padding-top: 0; }
-.hero-card .n { font-family: Georgia, serif; color: #cb4639; font-size: 18px; }
-.hero-card .t { font-size: 19px; font-weight: 500; letter-spacing: -.3px; line-height: 1.3; }
-.hero-card .d { font-size: 13px; color: #b9b9b4; line-height: 1.6; margin-top: 4px; }
+/* ---------- HERO ---------- */
+.hero { padding: 84px 0 120px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 80px; align-items: stretch; }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; padding-top: 12px; }
+.hero h1 { font-size: clamp(46px, 6.3vw, 94px); line-height: .98; font-weight: 500; letter-spacing: -.045em; margin: 28px 0 34px; }
+.hero h1 .ln { display: block; }
+.hero h1 em { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; letter-spacing: -.025em; }
+.hero h1 .dot { color: var(--red); }
+.rule-red { display: block; width: 60px; height: 3px; background: var(--red); border: 0; transform-origin: left; }
+.hero-lede { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.4; color: var(--body); max-width: 540px; margin-top: 28px; }
+.hero-actions { display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap; }
+.forum-nav { margin-top: 64px; max-width: 560px; }
+.forum-nav p { margin-bottom: 14px; color: var(--muted); }
+.forum-nav ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.forum-nav li + li { border-left: 1px solid var(--rule); }
+.forum-nav a { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 4px; height: 100%; transition: color .3s var(--ease); }
+.forum-nav li:first-child a { padding-left: 0; }
+.forum-nav .n { font-family: Georgia, serif; font-size: 13px; color: var(--red); }
+.forum-nav .t { font-size: 16px; font-weight: 500; letter-spacing: -.2px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.forum-nav .t span { font-size: 13px; transition: transform .35s var(--ease); }
+.forum-nav a:hover { color: var(--red); }
+.forum-nav a:hover .t span { transform: translate(3px, 2px); }
+.hero-figure { position: relative; overflow: hidden; background: var(--stone); aspect-ratio: 4 / 5; align-self: center; width: 100%; }
+.hero-figure img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) contrast(1.02); }
+.hero-figure::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(25,25,27,.06); pointer-events: none; }
+.fig-tag { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 12px 18px 10px 0; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.fig-tag b { color: var(--red); font-weight: 600; }
 
-/* INSTRUMENTS STRIP */
-.strip { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-.strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.strip-item { padding: 28px 28px 28px 0; }
-.strip-item + .strip-item { padding-left: 28px; border-left: 1px solid var(--rule); }
-.strip-item .k { font-size: 22px; font-weight: 500; letter-spacing: -.6px; line-height: 1.25; }
-.strip-item .v { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+/* ---------- VISUAL BREAK ---------- */
+.frame-sec { padding: 0 0 128px; }
+.frame { position: relative; overflow: hidden; aspect-ratio: 20 / 9; background: var(--stone); clip-path: inset(var(--iy, 0%) var(--ix, 0%)); will-change: clip-path; }
+.frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.35) contrast(1.05) brightness(.97); }
+.frame-cap { display: grid; grid-template-columns: 280px 1fr; gap: 48px; margin-top: 28px; align-items: start; }
+.frame-cap ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.frame-cap li { padding: 0 20px; border-left: 1px solid var(--rule); }
+.frame-cap li:first-child { padding-left: 0; border-left: 0; }
+.frame-cap li b { display: block; font-size: 16px; font-weight: 500; letter-spacing: -.2px; color: var(--ink); margin-bottom: 4px; }
 
-/* PRACTICE */
-.practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
-.practice { padding: 36px 36px 40px 0; }
-.practice + .practice { padding-left: 36px; border-left: 1px solid var(--rule); }
-.practice .label { margin-bottom: 22px; }
-.practice h3 { font-size: 26px; font-weight: 500; letter-spacing: -.8px; line-height: 1.2; margin-bottom: 14px; }
-.practice p { font-size: 15px; color: var(--body); margin-bottom: 22px; }
-.practice ul { list-style: none; border-top: 1px solid var(--rule); }
-.practice li {
-  font-size: 14px;
-  color: var(--body);
-  padding: 11px 0 11px 20px;
-  border-bottom: 1px solid var(--rule);
-  position: relative;
-  line-height: 1.5;
-}
-.practice li::before { content: '■'; position: absolute; left: 0; top: 13px; font-size: 8px; color: var(--red); }
+/* ---------- SECTION HEADS ---------- */
+.sec { padding: 128px 0; }
+.sec-title { font-size: clamp(34px, 4vw, 54px); line-height: 1.06; font-weight: 500; letter-spacing: -.035em; }
+.sec-intro { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.45; color: var(--body); max-width: 520px; margin-top: 22px; }
 
-/* CLIENTS */
-.clients { background: var(--stone); }
-.clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.client { padding: 0 28px 0 0; }
-.client + .client { padding-left: 28px; border-left: 1px solid #d0d0cb; }
-.client h4 { font-size: 18px; font-weight: 600; margin-bottom: 10px; letter-spacing: -.2px; }
-.client p { font-size: 14px; color: var(--body); line-height: 1.65; }
+/* ---------- PRACTICE ACCORDION ---------- */
+.practice { border-top: 1px solid var(--rule); }
+.practice-head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 72px; }
+.practice-head .sec-intro { margin-top: 0; }
+.acc { border-top: 1px solid var(--ink); }
+.acc-item { border-bottom: 1px solid var(--rule); }
+.acc-item h3 { font-weight: inherit; }
+.acc-btn { width: 100%; display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr) 56px; gap: 32px; align-items: center; text-align: left; padding: 40px 0; transition: background .4s var(--ease); }
+.acc-btn:hover { background: linear-gradient(90deg, rgba(176,36,24,.035), transparent 60%); }
+.acc-num { font-family: Georgia, serif; font-size: 18px; color: var(--red); letter-spacing: .5px; }
+.acc-title { font-size: clamp(30px, 3.4vw, 48px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+.acc-sum { font-size: 15px; color: var(--body); line-height: 1.65; max-width: 420px; }
+.acc-icon { justify-self: end; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%; position: relative; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.acc-icon::before, .acc-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .45s var(--ease), background .3s; }
+.acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.acc-btn[aria-expanded="true"] .acc-icon { background: var(--ink); border-color: var(--ink); }
+.acc-btn[aria-expanded="true"] .acc-icon::before, .acc-btn[aria-expanded="true"] .acc-icon::after { background: var(--paper); }
+.acc-btn[aria-expanded="true"] .acc-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.acc-btn:hover .acc-icon { border-color: var(--ink); }
+.acc-panel { display: grid; grid-template-rows: 1fr; }
+.js .acc-panel { grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.js .acc-panel.open { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; }
+.acc-body { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr) 56px; gap: 32px; padding: 0 0 44px; }
+.acc-body .intro { grid-column: 2; font-family: 'EB Garamond', Georgia, serif; font-size: 21px; line-height: 1.45; color: var(--body); }
+.acc-body ul { grid-column: 3; list-style: none; border-top: 1px solid var(--rule); }
+.acc-body li { font-size: 14.5px; color: var(--body); padding: 12px 0 12px 22px; border-bottom: 1px solid var(--rule); position: relative; line-height: 1.5; }
+.acc-body li::before { content: ''; position: absolute; left: 0; top: 20px; width: 7px; height: 7px; background: var(--red); }
+.js .acc-panel .acc-body { opacity: 0; transform: translateY(-8px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.js .acc-panel.open .acc-body { opacity: 1; transform: none; transition-delay: .12s; }
 
-/* APPROACH */
-.approach-list { border-top: 1px solid var(--ink); }
-.approach-item {
-  display: grid;
-  grid-template-columns: 80px 1fr 1.3fr;
-  gap: 32px;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: baseline;
-}
-.approach-item .n { font-family: Georgia, serif; font-size: 28px; color: var(--red); }
-.approach-item h3 { font-size: 22px; font-weight: 500; letter-spacing: -.5px; line-height: 1.3; }
-.approach-item p { font-size: 15px; color: var(--body); }
+.acting { margin-top: 96px; display: grid; grid-template-columns: 280px 1fr; gap: 48px; }
+.acting-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.acting-list div { padding: 22px 0; border-top: 1px solid var(--rule); }
+.acting-list h4 { font-size: 19px; font-weight: 600; letter-spacing: -.3px; margin-bottom: 6px; }
+.acting-list p { font-size: 14.5px; color: var(--body); line-height: 1.65; }
 
-/* PRINCIPAL */
-.principal { background: var(--ink); color: var(--paper); border-top: 0; }
+/* ---------- APPROACH (sticky) ---------- */
+.approach { background: var(--stone); }
+.approach-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 96px; align-items: start; }
+.approach-aside { position: sticky; top: calc(var(--head) + 56px); }
+.approach-aside .note { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 360px; border-top: 1px solid #d0d0cb; padding-top: 18px; }
+.steps { list-style: none; position: relative; padding-left: 64px; }
+.steps::before { content: ''; position: absolute; left: 13px; top: 10px; bottom: 10px; width: 1px; background: #cfcfca; }
+.steps .prog { position: absolute; left: 13px; top: 10px; width: 1px; height: calc((100% - 20px) * var(--p, 1)); background: var(--red); transform-origin: top; }
+.step { position: relative; padding: 0 0 96px; }
+.step:last-child { padding-bottom: 0; }
+.step .n { position: absolute; left: -64px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--stone); display: grid; place-items: center; font-family: Georgia, serif; font-size: 22px; color: var(--red); transition: color .5s var(--ease); }
+.js .step .n { color: var(--faint); }
+.js .step.active .n { color: var(--red); }
+.step h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; }
+.step p { font-size: 16px; color: var(--body); max-width: 500px; }
+
+/* ---------- PRINCIPAL ---------- */
+.principal { background: var(--ink); color: var(--paper); padding: 0; }
+.principal-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 720px; }
+.principal-strip { position: relative; overflow: hidden; background: #222224; }
+.principal-strip img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(.72); }
+.principal-body { padding: 120px 0 120px 96px; max-width: 900px; }
 .principal .label { color: #a5a5a0; }
-.principal-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; }
-.principal-name { font-size: 54px; font-weight: 500; letter-spacing: -2.2px; line-height: 1.04; margin: 26px 0 18px; }
-.principal-role { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 22px; color: #deded9; }
-.principal-rule { width: 44px; border: 0; border-top: 3px solid var(--red); margin: 30px 0; }
-.cred { border-top: 1px solid #333335; padding: 16px 0; display: grid; grid-template-columns: 130px 1fr; font-size: 14px; }
-.cred:last-child { border-bottom: 1px solid #333335; }
-.cred .k { color: #a5a5a0; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; padding-top: 3px; }
-.principal-bio p { font-family: 'EB Garamond', Georgia, serif; font-size: 24px; line-height: 1.45; color: #e6e6e1; margin-bottom: 22px; }
-.principal-bio p.small { font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.75; color: #c6c6c0; }
-.principal-bio em { color: #fff; }
-.principal-links { display: flex; gap: 28px; margin-top: 30px; flex-wrap: wrap; }
-.principal-links a { font-size: 13px; border-bottom: 1px solid #66666a; padding-bottom: 3px; transition: border-color .2s; }
-.principal-links a:hover { border-color: #fff; }
+.p-name { font-size: clamp(54px, 7.4vw, 112px); line-height: .94; font-weight: 500; letter-spacing: -.05em; margin: 30px 0 26px; }
+.p-name span { display: block; }
+.p-name span:last-child { padding-left: .55em; }
+.p-role { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: clamp(20px, 1.8vw, 24px); color: #deded9; }
+.principal .rule-red { margin: 38px 0 44px; width: 72px; }
+.p-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; }
+.p-bio p { font-family: 'EB Garamond', Georgia, serif; font-size: 23px; line-height: 1.45; color: #e6e6e1; margin-bottom: 20px; }
+.p-bio p.small { font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.75; color: #bdbdb8; }
+.p-bio em { color: #fff; }
+.p-creds { list-style: none; border-top: 1px solid #333335; }
+.p-creds li { padding: 15px 0; border-bottom: 1px solid #333335; font-size: 14px; color: #deded9; }
+.p-creds span { display: block; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; color: #8a8a84; margin-bottom: 4px; }
+.p-links { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+.p-links .ulink::after { opacity: .5; }
 
-/* WRITING */
-.writing-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
-.article { padding: 32px 32px 36px 0; display: flex; flex-direction: column; transition: color .2s; }
-.article + .article { padding-left: 32px; border-left: 1px solid var(--rule); }
-.article .meta { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
-.article .meta span { color: var(--red); }
-.article h3 { font-family: 'EB Garamond', Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1.2; letter-spacing: -.3px; margin-bottom: 14px; }
-.article p { font-size: 14px; color: var(--body); line-height: 1.65; flex: 1; }
-.article .more { font-size: 12px; font-weight: 600; margin-top: 22px; color: var(--ink); }
-.article:hover h3 { color: var(--red); }
-.writing-foot { margin-top: 48px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-.writing-foot p { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; color: var(--body); }
-.writing-foot p em { color: var(--ink); }
+/* ---------- WRITING (publication) ---------- */
+.pub-mast { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 22px; border-bottom: 3px solid var(--ink); flex-wrap: wrap; }
+.pub-title { font-size: clamp(44px, 6vw, 84px); font-weight: 600; letter-spacing: -.055em; line-height: .95; }
+.pub-title em { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; letter-spacing: -.035em; }
+.pub-title i { font-style: normal; color: var(--red); }
+.pub-meta { text-align: right; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; color: var(--muted); line-height: 1.9; }
+.pub-sub { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--muted); margin-bottom: 56px; flex-wrap: wrap; }
+.pub-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; }
+.pub-side { display: grid; gap: 40px; align-content: start; }
+.story { display: block; }
+.cover { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
+.cover svg { display: block; width: 100%; height: auto; transition: transform .9s var(--ease); }
+.story:hover .cover svg { transform: scale(1.025); }
+.cover-txt { position: absolute; inset: 0; padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.cover-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; opacity: .8; }
+.cover-big { font-size: clamp(34px, 4.6vw, 64px); font-weight: 500; letter-spacing: -.045em; line-height: 1; }
+.cover-big small { display: block; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: .38em; letter-spacing: -.01em; font-weight: 400; margin-top: 10px; opacity: .9; }
+.cover.light { background: var(--stone); color: var(--ink); }
+.cover.paper { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.story-meta { margin-top: 22px; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.story-meta b { color: var(--red); font-weight: 600; }
+.story h3 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; margin: 10px 0 12px; transition: color .3s var(--ease); }
+.story.lead h3 { font-size: clamp(30px, 3vw, 42px); }
+.story.small h3 { font-size: 25px; }
+.story p { font-size: 15px; color: var(--body); line-height: 1.65; max-width: 620px; }
+.story .more { display: inline-flex; gap: 8px; margin-top: 16px; font-size: 12.5px; font-weight: 600; }
+.story .more span { transition: transform .35s var(--ease); }
+.story:hover h3 { color: var(--red); }
+.story:hover .more span { transform: translateX(5px); }
+.story.small { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; }
+.story.small .story-meta { margin-top: 0; }
+.story.small .cover-txt { padding: 14px 16px; }
+.story.small .cover-big { font-size: 26px; }
 
-/* SUBSCRIBE */
-.subscribe { background: var(--red); color: #fff; padding: 88px 0; }
-.subscribe-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: center; }
-.subscribe .label { color: rgba(255,255,255,.72); }
-.subscribe h2 { font-size: 52px; line-height: 1.05; font-weight: 500; letter-spacing: -2px; margin: 22px 0 22px; }
-.subscribe h2 em { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; letter-spacing: -1px; }
-.subscribe p.lede { font-family: 'EB Garamond', Georgia, serif; font-size: 23px; line-height: 1.42; color: rgba(255,255,255,.88); max-width: 540px; }
-.subscribe-card { background: #fff; color: var(--ink); padding: 36px 34px 32px; }
-.subscribe-card ul { list-style: none; margin: 0 0 28px; border-top: 1px solid var(--rule); }
-.subscribe-card li { font-size: 14px; color: var(--body); padding: 13px 0 13px 22px; border-bottom: 1px solid var(--rule); position: relative; line-height: 1.5; }
-.subscribe-card li::before { content: '■'; position: absolute; left: 0; top: 15px; font-size: 8px; color: var(--red); }
-.subscribe-card .btn { display: block; text-align: center; }
-.subscribe-card .fine { font-size: 12px; color: var(--muted); margin-top: 14px; text-align: center; }
-@media (max-width: 1000px) { .subscribe-grid { grid-template-columns: 1fr; gap: 44px; } }
-@media (max-width: 640px) { .subscribe { padding: 64px 0; } .subscribe h2 { font-size: 38px; } .subscribe p.lede { font-size: 20px; } .subscribe-card { padding: 28px 22px; } }
+.pub-sign { margin-top: 88px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; background: var(--red); color: #fff; padding: 52px 56px; position: relative; overflow: hidden; }
+.pub-sign::after { content: ''; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; pointer-events: none; }
+.pub-sign .label { color: rgba(255,255,255,.75); }
+.pub-sign h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin: 14px 0 10px; }
+.pub-sign h3 em { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; }
+.pub-sign p { font-size: 15px; color: rgba(255,255,255,.85); max-width: 560px; }
+.pub-sign-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; position: relative; z-index: 1; }
+.pub-sign .ulink { color: #fff; }
+.pub-sign .ulink::before { background: #fff; }
 
-/* CONTACT */
-.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 88px; }
-.contact-details { margin-top: 40px; border-top: 1px solid var(--ink); }
+/* ---------- CONTACT ---------- */
+.contact { border-top: 1px solid var(--rule); padding: 144px 0; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 96px; }
+.contact h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; margin: 24px 0 26px; }
+.contact-details { margin-top: 48px; border-top: 1px solid var(--ink); }
 .contact-row { display: grid; grid-template-columns: 110px 1fr; padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
 .contact-row .k { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; color: var(--muted); padding-top: 4px; }
-.contact-row a { border-bottom: 1px solid var(--rule); transition: border-color .2s; }
-.contact-row a:hover { border-color: var(--red); }
-form { background: #fff; border: 1px solid var(--rule); padding: 44px 44px 40px; }
-.form-title { font-size: 22px; font-weight: 500; letter-spacing: -.5px; margin-bottom: 6px; }
-.form-sub { font-size: 13px; color: var(--muted); margin-bottom: 30px; }
+form.enq { background: #fff; border: 1px solid var(--rule); padding: 48px 48px 44px; }
+.form-title { font-size: 24px; font-weight: 500; letter-spacing: -.5px; margin-bottom: 6px; }
+.form-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .field { margin-bottom: 20px; }
 .field label { display: block; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
-.field input, .field select, .field textarea {
-  width: 100%;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 0;
-  padding: 13px 14px;
-  outline: none;
-  transition: border-color .2s, background .2s;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.field select {
-  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
-  background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-}
+.field label .req { color: var(--red); }
+.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 0; padding: 13px 14px; outline: none; transition: border-color .25s, background .25s; -webkit-appearance: none; appearance: none; }
+.field select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); background: #fff; }
-.field textarea { min-height: 130px; resize: vertical; }
-.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 12.5px; color: var(--body); line-height: 1.6; margin: 6px 0 26px; }
-.consent input { margin-top: 4px; accent-color: var(--red); }
-.form-note { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
-button.btn { border: 0; cursor: pointer; font-family: inherit; }
+.field input:user-invalid, .field textarea:user-invalid { border-color: var(--red); }
+.field textarea { min-height: 140px; resize: vertical; }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--body); line-height: 1.6; margin: 8px 0 28px; }
+.consent input { margin-top: 4px; accent-color: var(--red); width: 16px; height: 16px; flex: none; }
+.form-note { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+button.btn { cursor: pointer; }
 .hidden { display: none; }
 
-/* FOOTER */
-footer { background: var(--ink); color: #c6c6c0; padding: 72px 0 40px; }
+/* ---------- FOOTER ---------- */
+footer { background: var(--ink); color: #c6c6c0; padding: 80px 0 40px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid #333335; }
 .footer-logo { display: inline-block; background: var(--paper); padding: 14px 16px; margin-bottom: 22px; line-height: 0; }
 .footer-logo img { height: 76px; width: auto; }
-.footer-mark { font-size: 20px; font-weight: 500; color: var(--paper); letter-spacing: -.6px; line-height: 1.12; }
-.footer-mark-rule { width: 35px; border: 0; border-top: 2px solid var(--red); margin: 18px 0 14px; }
+.footer-mark { font-size: 20px; font-weight: 500; color: var(--paper); letter-spacing: -.4px; }
+.footer-mark-rule { width: 35px; border: 0; border-top: 2px solid var(--red); margin: 16px 0 12px; }
 .footer-sub { font-size: 10px; letter-spacing: 1.8px; color: #a5a5a0; }
-.footer-col .label { color: #8a8a84; margin-bottom: 16px; }
+.footer-col .label { color: #8a8a84; margin-bottom: 16px; display: block; }
 .footer-col p, .footer-col a { font-size: 14px; line-height: 1.9; color: #c6c6c0; display: block; }
 .footer-col a:hover { color: #fff; }
 .footer-legal { padding-top: 28px; font-size: 11.5px; line-height: 1.75; color: #8a8a84; display: grid; grid-template-columns: 1fr auto; gap: 40px; }
 .footer-legal p + p { margin-top: 10px; }
 
-/* RESPONSIVE */
+/* ---------- MOTION ---------- */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); transition-delay: var(--d, 0ms); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .rv-rule { transform: scaleX(0); transition: transform .9s var(--ease) .25s; }
+.js .rv-rule.in { transform: scaleX(1); }
+@keyframes lineUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes settle { from { transform: scale(1.04); } to { transform: scale(1); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.js .hero .label { animation: fadeIn .6s var(--ease) .05s both; }
+.js .hero h1 .ln { animation: lineUp .7s var(--ease) both; }
+.js .hero h1 .ln:nth-child(1) { animation-delay: .12s; }
+.js .hero h1 .ln:nth-child(2) { animation-delay: .22s; }
+.js .hero h1 .ln:nth-child(3) { animation-delay: .32s; }
+.js .hero .rule-red { animation: draw .9s var(--ease) .55s both; }
+.js .hero-lede { animation: lineUp .7s var(--ease) .45s both; }
+.js .forum-nav { animation: lineUp .7s var(--ease) .7s both; }
+.js .hero-figure { animation: fadeIn .9s var(--ease) .1s both; }
+.js .hero-figure img { animation: settle 1.8s var(--ease) .1s both; }
+.js .fig-tag { animation: fadeIn .6s var(--ease) 1s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rv, .js .rv-rule { opacity: 1; transform: none; transition: none; }
+  .js .hero *, .js .hero-figure, .js .hero-figure img { animation: none !important; }
+  .js .acc-panel, .js .acc-panel .acc-body { transition: none; }
+  .frame { clip-path: none !important; }
+  .js .step .n { color: var(--red); transition: none; }
+  .steps .prog { display: none; }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+  :root { --gut: 36px; }
+  .hero-grid { gap: 56px; }
+  .principal-grid { grid-template-columns: 200px minmax(0, 1fr); }
+  .principal-body { padding: 104px 0 104px 64px; }
+  .acc-btn, .acc-body { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr) 48px; gap: 24px; }
+}
 @media (max-width: 1000px) {
-  .hero-grid, .principal-grid, .contact-grid { grid-template-columns: 1fr; gap: 56px; }
-  .section-head { grid-template-columns: 1fr; gap: 14px; }
-  .strip-grid, .clients-grid { grid-template-columns: 1fr 1fr; }
-  .strip-item:nth-child(3) { padding-left: 0; border-left: 0; }
-  .strip-item:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .client:nth-child(3) { padding-left: 0; border-left: 0; }
-  .client:nth-child(n+3) { margin-top: 32px; }
-  .practice-grid, .writing-grid { grid-template-columns: 1fr; }
-  .practice + .practice, .article + .article { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-  .approach-item { grid-template-columns: 56px 1fr; }
-  .approach-item p { grid-column: 2; }
+  .mainnav a:not(.nav-btn) { display: none; }
+  .subnav { display: block; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .subnav .wrap { display: flex; gap: 26px; overflow-x: auto; height: 46px; align-items: center; scrollbar-width: none; }
+  .subnav .wrap::-webkit-scrollbar { display: none; }
+  .subnav a { font-size: 13px; font-weight: 500; color: var(--body); white-space: nowrap; }
+  .hero { padding: 56px 0 88px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+  .hero-figure { aspect-ratio: 16 / 11; order: 2; }
+  .forum-nav { margin-top: 48px; }
+  .frame-sec { padding-bottom: 96px; }
+  .frame { aspect-ratio: 16 / 9; }
+  .frame-cap, .acting { grid-template-columns: 1fr; gap: 16px; }
+  .frame-cap ul { grid-template-columns: 1fr 1fr; gap: 18px 0; }
+  .frame-cap li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .sec { padding: 96px 0; }
+  .practice-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 48px; }
+  .acc-btn { grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 16px 18px; padding: 30px 0; }
+  .acc-sum { grid-column: 2 / 3; grid-row: 2; }
+  .acc-icon { grid-column: 3; grid-row: 1; }
+  .acc-body { grid-template-columns: 56px minmax(0, 1fr); gap: 22px 18px; padding-bottom: 34px; }
+  .acc-body .intro, .acc-body ul { grid-column: 2; }
+  .approach-grid { grid-template-columns: 1fr; gap: 56px; }
+  .approach-aside { position: static; }
+  .steps .prog { display: none; }
+  .js .step .n { color: var(--red); }
+  .step { padding-bottom: 56px; }
+  .principal-grid { grid-template-columns: 1fr; min-height: 0; }
+  .principal-strip { height: 140px; }
+  .principal-body { padding: 72px var(--gut) 88px; }
+  .p-cols { grid-template-columns: 1fr; gap: 40px; }
+  .pub-grid { grid-template-columns: 1fr; gap: 48px; }
+  .pub-sign { grid-template-columns: 1fr; padding: 40px 32px; gap: 28px; }
+  .contact { padding: 104px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 56px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .wrap { padding: 0 20px; }
+  :root { --gut: 20px; --head: 68px; }
   .topbar-contact a:first-child, .topbar .wrap > span { display: none; }
   .topbar .wrap { justify-content: flex-end; }
-  .topbar-contact a { white-space: nowrap; }
-  .logo-img { height: 52px; }
+  .logo img { height: 48px; }
   .logo-text { display: none; }
-  nav a:not(.nav-btn) { display: none; }
-  .hero { padding: 64px 0 64px; }
-  .hero h1 { font-size: 46px; letter-spacing: -2px; }
-  .hero-lede { font-size: 21px; }
-  .hero-actions { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .section { padding: 72px 0; }
-  .section-title { font-size: 34px; }
-  .strip-grid, .clients-grid { grid-template-columns: 1fr; }
-  .strip-item, .strip-item + .strip-item { padding: 20px 0; border-left: 0; }
-  .strip-item + .strip-item { border-top: 1px solid var(--rule); }
-  .client, .client + .client { padding: 0; border-left: 0; }
-  .client + .client { margin-top: 28px; }
-  .principal-name { font-size: 40px; }
+  .hero h1 { font-size: clamp(42px, 12.4vw, 56px); letter-spacing: -.04em; }
+  .forum-nav ul { grid-template-columns: 1fr; }
+  .forum-nav li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  .forum-nav a, .forum-nav li:first-child a { padding: 14px 0; flex-direction: row; align-items: baseline; gap: 14px; }
+  .forum-nav .t { flex: 1; }
+  .hero-figure { aspect-ratio: 4 / 3; }
+  .frame { aspect-ratio: 4 / 3; }
+  .frame-cap ul { grid-template-columns: 1fr; }
+  .frame-cap li, .frame-cap li:first-child { padding: 12px 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .acc-btn { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .acc-icon { width: 38px; height: 38px; }
+  .acc-body { grid-template-columns: 1fr; }
+  .acc-body .intro, .acc-body ul { grid-column: 1; }
+  .acting-list { grid-template-columns: 1fr; }
+  .steps { padding-left: 48px; }
+  .step .n { left: -48px; }
+  .p-name span:last-child { padding-left: 0; }
+  .pub-meta { text-align: left; }
+  .story.small { grid-template-columns: 1fr; }
   .row2 { grid-template-columns: 1fr; gap: 0; }
-  form { padding: 28px 22px; }
-  .cred, .contact-row { grid-template-columns: 1fr; gap: 4px; }
+  form.enq { padding: 30px 22px; }
+  .contact-row { grid-template-columns: 1fr; gap: 4px; }
   .footer-grid, .footer-legal { grid-template-columns: 1fr; }
-}
-
-/* MOTION */
-:root { --ease: cubic-bezier(.16,.84,.24,1); }
-header { transition: box-shadow .4s var(--ease), background .4s var(--ease); }
-header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: rgba(248,248,247,.985); }
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .principal-rule { transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease) .4s; }
-.js .reveal.in .principal-rule { transform: scaleX(1); }
-@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.js .hero .label { animation: rise 1s var(--ease) .1s both; }
-.js .hero h1 { animation: rise 1.1s var(--ease) .22s both; }
-.js .hero .hero-rule { transform-origin: left; animation: draw 1.1s var(--ease) .6s both; }
-.js .hero .hero-lede { animation: rise 1s var(--ease) .48s both; }
-.js .hero .hero-actions { animation: rise 1s var(--ease) .62s both; }
-.js .hero .hero-card { animation: rise 1.2s var(--ease) .5s both; }
-.js .hero-card li { animation: rise .9s var(--ease) both; }
-.js .hero-card li:nth-child(1) { animation-delay: .8s; }
-.js .hero-card li:nth-child(2) { animation-delay: .92s; }
-.js .hero-card li:nth-child(3) { animation-delay: 1.04s; }
-.approach-item { transition: background .35s var(--ease); }
-.approach-item:hover { background: linear-gradient(90deg, rgba(176,36,24,.035), transparent 70%); }
-.article h3 { transition: color .3s var(--ease); }
-.article .more { display: inline-block; transition: transform .3s var(--ease), color .3s var(--ease); }
-.article:hover .more { transform: translateX(6px); color: var(--red); }
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal, .js .principal-rule { opacity: 1; transform: none; transition: none; }
-  .js .hero *, .js .hero-card li { animation: none !important; }
-  html { scroll-behavior: auto; }
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="topbar">
   <div class="wrap">
@@ -449,10 +444,10 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
   </div>
 </div>
 
-<header>
+<header class="site">
   <div class="wrap">
-    <a href="#" class="logo" aria-label="Nivedha Law Chambers"><img class="logo-img" src="nlc-logo.png" alt="NLC" width="54" height="49"><span class="logo-text">Nivedha Law Chambers<small>Advocates &amp; Solicitors</small></span></a>
-    <nav>
+    <a href="#main" class="logo" aria-label="Nivedha Law Chambers, home"><img src="nlc-logo.png" alt="NLC" width="64" height="58"><span class="logo-text">Nivedha Law Chambers<small>Advocates &amp; Solicitors</small></span></a>
+    <nav class="mainnav" aria-label="Main">
       <a href="#practice">Practice</a>
       <a href="#approach">Approach</a>
       <a href="#principal">Principal</a>
@@ -461,227 +456,330 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
     </nav>
   </div>
 </header>
+<nav class="subnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#practice">Practice</a>
+    <a href="#approach">Approach</a>
+    <a href="#principal">Principal</a>
+    <a href="#writing">Writing</a>
+  </div>
+</nav>
 
-<main>
+<main id="main">
 
-<section class="hero">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <p class="label label-red">Construction &amp; engineering disputes</p>
-      <h1>Disputes, <em>decided</em> on the documents<span class="dot">.</span></h1>
-      <hr class="hero-rule">
+      <h1 id="hero-title"><span class="ln">Disputes,</span> <span class="ln"><em>decided</em> on</span> <span class="ln">the documents<span class="dot">.</span></span></h1>
+      <span class="rule-red" aria-hidden="true"></span>
       <p class="hero-lede">Litigation, adjudication and arbitration for contractors, employers, developers and consultants in Malaysia's construction industry.</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn">Make an enquiry</a>
-        <a href="#practice" class="link-arrow">Areas of practice &rarr;</a>
+        <a href="#contact" class="btn">Make an enquiry <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
+      <nav class="forum-nav" aria-label="Areas of practice">
+        <p class="label">Areas of practice</p>
+        <ul>
+          <li><a href="#practice" data-open="acc-1"><span class="n">01</span><span class="t">Adjudication <span aria-hidden="true">&#8600;</span></span></a></li>
+          <li><a href="#practice" data-open="acc-2"><span class="n">02</span><span class="t">Arbitration <span aria-hidden="true">&#8600;</span></span></a></li>
+          <li><a href="#practice" data-open="acc-3"><span class="n">03</span><span class="t">Litigation <span aria-hidden="true">&#8600;</span></span></a></li>
+        </ul>
+      </nav>
     </div>
-    <aside class="hero-card">
-      <p class="label">The practice</p>
-      <ol>
-        <li><span class="n">1.</span><div><p class="t">Adjudication</p><p class="d">Payment disputes under CIPAA 2012, from claim to enforcement.</p></div></li>
-        <li><span class="n">2.</span><div><p class="t">Arbitration</p><p class="d">Domestic and international proceedings under the Arbitration Act 2005.</p></div></li>
-        <li><span class="n">3.</span><div><p class="t">Litigation</p><p class="d">High Court and appellate work arising from construction contracts.</p></div></li>
-      </ol>
-    </aside>
+    <figure class="hero-figure">
+      <picture>
+        <source type="image/webp" srcset="img/hero-720.webp 720w, img/hero-1200.webp 1200w" sizes="(max-width: 1000px) 100vw, 40vw">
+        <img src="img/hero-1200.jpg" srcset="img/hero-720.jpg 720w, img/hero-1200.jpg 1200w" sizes="(max-width: 1000px) 100vw, 40vw" width="1200" height="1500" alt="Concrete columns casting long shadows along a colonnade" fetchpriority="high">
+      </picture>
+    </figure>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap strip-grid">
-    <div class="strip-item"><p class="k">CIPAA 2012</p><p class="v">Payment claims, adjudication, s.15 setting aside, s.16 stays, s.28 enforcement</p></div>
-    <div class="strip-item"><p class="k">Arbitration Act 2005</p><p class="v">Commencement, interim relief, awards and court challenges</p></div>
-    <div class="strip-item"><p class="k">Standard forms</p><p class="v">PAM, PWD, IEM and CIDB contracts, and bespoke terms</p></div>
-    <div class="strip-item"><p class="k">Delay &amp; loss</p><p class="v">EOT, LAD, loss and expense, prolongation and termination</p></div>
+<!-- VISUAL BREAK -->
+<div class="frame-sec">
+  <div class="wrap">
+    <figure>
+      <div class="frame" id="frame">
+        <picture>
+          <source type="image/webp" srcset="img/frame-1200.webp 1200w, img/frame-1800.webp 1800w" sizes="(max-width: 1240px) 100vw, 1144px">
+          <img src="img/frame-1800.jpg" srcset="img/frame-1200.jpg 1200w, img/frame-1800.jpg 1800w" sizes="(max-width: 1240px) 100vw, 1144px" width="1800" height="810" alt="A steel space-frame roof seen from below" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <figcaption class="frame-cap">
+        <p class="label label-red">The instruments</p>
+        <ul>
+          <li><b>CIPAA 2012</b>Payment claims, adjudication, s.15 setting aside, s.16 stays, s.28 enforcement</li>
+          <li><b>Arbitration Act 2005</b>Commencement, interim relief, awards and court challenges</li>
+          <li><b>Standard forms</b>PAM, PWD, IEM and CIDB contracts, and bespoke terms</li>
+          <li><b>Delay &amp; loss</b>EOT, LAD, loss and expense, prolongation and termination</li>
+        </ul>
+      </figcaption>
+    </figure>
   </div>
 </div>
 
-<section class="section" id="practice">
+<!-- PRACTICE -->
+<section class="sec practice" id="practice" aria-labelledby="practice-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="label label-red">01 &nbsp;/&nbsp; Practice</p>
+    <div class="practice-head">
       <div>
-        <h2 class="section-title">Three forums. One discipline.</h2>
-        <p class="section-intro">Construction disputes move between adjudication, arbitration and the courts. We act in each, and advise on which forum serves the client's position.</p>
+        <p class="label label-red rv">01 &nbsp;/&nbsp; Practice</p>
+        <h2 class="sec-title rv" id="practice-title" style="margin-top:20px">Three forums.<br>One discipline.</h2>
+      </div>
+      <p class="sec-intro rv">Construction disputes move between adjudication, arbitration and the courts. We act in each, and advise on which forum serves the client's position.</p>
+    </div>
+
+    <div class="acc">
+      <div class="acc-item rv">
+        <h3><button class="acc-btn" aria-expanded="true" aria-controls="acc-1" id="acc-1-btn">
+          <span class="acc-num">01 /</span>
+          <span class="acc-title">Adjudication</span>
+          <span class="acc-sum">Payment disputes under CIPAA 2012, from the first claim to enforcement.</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button></h3>
+        <div class="acc-panel open" id="acc-1" role="region" aria-labelledby="acc-1-btn">
+          <div class="acc-inner"><div class="acc-body">
+            <p class="intro">A statutory process with fixed timelines. Most outcomes are decided by what goes into the first documents.</p>
+            <ul>
+              <li>Payment claims and payment responses</li>
+              <li>Adjudication claims, responses and replies</li>
+              <li>Jurisdictional challenges</li>
+              <li>Setting aside under s.15 and stays under s.16</li>
+              <li>Enforcement under s.28 and direct payment under s.30</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+      <div class="acc-item rv">
+        <h3><button class="acc-btn" aria-expanded="true" aria-controls="acc-2" id="acc-2-btn">
+          <span class="acc-num">02 /</span>
+          <span class="acc-title">Arbitration</span>
+          <span class="acc-sum">Domestic and international proceedings under the Arbitration Act 2005.</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button></h3>
+        <div class="acc-panel open" id="acc-2" role="region" aria-labelledby="acc-2-btn">
+          <div class="acc-inner"><div class="acc-body">
+            <p class="intro">Final determination of complex claims, with conduct that stays proportionate to what is at stake.</p>
+            <ul>
+              <li>Notices of arbitration and tribunal constitution</li>
+              <li>Pleadings, document production and witness evidence</li>
+              <li>Delay, disruption and quantum claims</li>
+              <li>Interim measures and stay of court proceedings</li>
+              <li>Recognition, enforcement and setting aside of awards</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+      <div class="acc-item rv">
+        <h3><button class="acc-btn" aria-expanded="true" aria-controls="acc-3" id="acc-3-btn">
+          <span class="acc-num">03 /</span>
+          <span class="acc-title">Litigation</span>
+          <span class="acc-sum">High Court and appellate work arising from construction contracts.</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button></h3>
+        <div class="acc-panel open" id="acc-3" role="region" aria-labelledby="acc-3-btn">
+          <div class="acc-inner"><div class="acc-body">
+            <p class="intro">Where a construction dispute belongs in court, or a decision has to be tested there.</p>
+            <ul>
+              <li>Payment, breach and termination claims</li>
+              <li>Performance bonds and injunctions</li>
+              <li>Claims against consultants</li>
+              <li>Winding-up proceedings arising from construction debts</li>
+              <li>Appeals to the Court of Appeal and Federal Court</li>
+            </ul>
+          </div></div>
+        </div>
       </div>
     </div>
-    <div class="practice-grid">
-      <div class="practice">
-        <p class="label label-red">Adjudication</p>
-        <h3>CIPAA adjudication</h3>
-        <p>A statutory process with fixed timelines. Most outcomes are decided by what goes into the first documents.</p>
-        <ul>
-          <li>Payment claims and payment responses</li>
-          <li>Adjudication claims, responses and replies</li>
-          <li>Jurisdictional challenges</li>
-          <li>Setting aside under s.15 and stays under s.16</li>
-          <li>Enforcement under s.28 and direct payment under s.30</li>
+
+    <div class="acting">
+      <p class="label label-red rv">Who we act for</p>
+      <div class="acting-list">
+        <div class="rv"><h4>Contractors</h4><p>Main contractors recovering certified and uncertified sums, defending LAD and contesting termination.</p></div>
+        <div class="rv"><h4>Subcontractors</h4><p>Payment claims up the chain, direct payment, and claims for variations and loss and expense.</p></div>
+        <div class="rv"><h4>Employers &amp; developers</h4><p>Responding to claims, enforcing time and quality obligations, and calling on security.</p></div>
+        <div class="rv"><h4>Consultants</h4><p>Architects, engineers and quantity surveyors on fee claims and professional liability.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sec approach" id="approach" aria-labelledby="approach-title">
+  <div class="wrap approach-grid">
+    <div class="approach-aside">
+      <p class="label label-red rv">02 &nbsp;/&nbsp; Approach</p>
+      <h2 class="sec-title rv" id="approach-title" style="margin-top:20px">How we work.</h2>
+      <p class="sec-intro rv">Construction cases are won on records, notices and timing. Our work is organised around that.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="prog" aria-hidden="true"></li>
+      <li class="step rv"><span class="n" aria-hidden="true">1</span><h3>An early, candid assessment</h3><p>Before costs are incurred, a clear view of the strengths, the weaknesses and the realistic outcomes.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">2</span><h3>The documents come first</h3><p>Contract, correspondence, certificates and notices are reviewed in full. The chronology is built before the argument.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">3</span><h3>The right forum, at the right time</h3><p>Adjudication, arbitration or court. Each has a different cost, speed and risk. The choice is made deliberately.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">4</span><h3>Direct access to the advocate</h3><p>Clients work with the advocate who will argue the matter, from first instructions to final hearing.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRINCIPAL -->
+<section class="principal" id="principal" aria-labelledby="principal-title">
+  <div class="principal-grid">
+    <div class="principal-strip" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="img/strip-600.webp">
+        <img src="img/strip-600.jpg" width="600" height="1500" alt="" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="principal-body">
+      <p class="label rv">03 &nbsp;/&nbsp; Principal</p>
+      <h2 class="p-name rv" id="principal-title"><span>Nivedha</span><span>Thiagarajan</span></h2>
+      <p class="p-role rv">Advocate &amp; Solicitor, High Court of Malaya</p>
+      <span class="rule-red rv-rule" aria-hidden="true"></span>
+      <div class="p-cols">
+        <div class="p-bio rv">
+          <p>Nivedha acts in construction and engineering disputes across adjudication, arbitration and the courts.</p>
+          <p class="small">Her practice covers payment disputes under CIPAA, delay and liquidated damages, loss and expense, termination and the enforcement of decisions and awards. She acts for contractors, subcontractors, employers, developers and consultants.</p>
+          <p class="small">She writes <em>Nivedha at the Bar</em>, a weekly note on Malaysian construction law. Each issue takes one recent decision and sets out what it means for people who run projects.</p>
+          <div class="p-links">
+            <a class="ulink" href="mailto:niv@nivedhalawchambers.com.my">Email Nivedha &rarr;</a>
+            <a class="ulink" href="articles.html">Read her writing &rarr;</a>
+          </div>
+        </div>
+        <ul class="p-creds rv">
+          <li><span>Education</span>LL.B. (Hons), University of London</li>
+          <li><span>Qualification</span>Certificate in Legal Practice (CLP)</li>
+          <li><span>Practice</span>Litigation &middot; Arbitration &middot; Adjudication</li>
+          <li><span>Affiliation</span>A member of Hartamas Group Law Practice</li>
         </ul>
       </div>
-      <div class="practice">
-        <p class="label label-red">Arbitration</p>
-        <h3>Construction arbitration</h3>
-        <p>Final determination of complex claims, with conduct that stays proportionate to what is at stake.</p>
-        <ul>
-          <li>Notices of arbitration and tribunal constitution</li>
-          <li>Pleadings, document production and witness evidence</li>
-          <li>Delay, disruption and quantum claims</li>
-          <li>Interim measures and stay of court proceedings</li>
-          <li>Recognition, enforcement and setting aside of awards</li>
-        </ul>
-      </div>
-      <div class="practice">
-        <p class="label label-red">Litigation</p>
-        <h3>Court proceedings</h3>
-        <p>High Court and appellate work where a construction dispute belongs in court, or a decision has to be tested there.</p>
-        <ul>
-          <li>Payment, breach and termination claims</li>
-          <li>Performance bonds and injunctions</li>
-          <li>Claims against consultants</li>
-          <li>Winding-up proceedings arising from construction debts</li>
-          <li>Appeals to the Court of Appeal and Federal Court</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="section clients">
+<!-- WRITING -->
+<section class="sec writing" id="writing" aria-labelledby="writing-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="label label-red">02 &nbsp;/&nbsp; Who we act for</p>
-      <div><h2 class="section-title">Every side of the contract.</h2></div>
+    <div class="pub-mast rv">
+      <h2 class="pub-title" id="writing-title">Nivedha <em>at the</em> Bar<i>.</i></h2>
+      <div class="pub-meta">04 &nbsp;/&nbsp; Writing<br>Every Saturday &nbsp;·&nbsp; Kuala Lumpur</div>
     </div>
-    <div class="clients-grid">
-      <div class="client"><h4>Contractors</h4><p>Main contractors recovering certified and uncertified sums, defending LAD and contesting termination.</p></div>
-      <div class="client"><h4>Subcontractors</h4><p>Payment claims up the chain, direct payment, and claims for variations and loss and expense.</p></div>
-      <div class="client"><h4>Employers &amp; developers</h4><p>Responding to claims, enforcing time and quality obligations, and calling on security.</p></div>
-      <div class="client"><h4>Consultants</h4><p>Architects, engineers and quantity surveyors on fee claims and professional liability.</p></div>
+    <div class="pub-sub rv">
+      <span>A weekly note on Malaysian construction law</span>
+      <span>One case. Set out plainly.</span>
     </div>
-  </div>
-</section>
 
-<section class="section" id="approach">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label label-red">03 &nbsp;/&nbsp; Approach</p>
-      <div>
-        <h2 class="section-title">How we work.</h2>
-        <p class="section-intro">Construction cases are won on records, notices and timing. Our work is organised around that.</p>
-      </div>
-    </div>
-    <div class="approach-list">
-      <div class="approach-item"><span class="n">1.</span><h3>An early, candid assessment</h3><p>Before costs are incurred, a clear view of the strengths, the weaknesses and the realistic outcomes.</p></div>
-      <div class="approach-item"><span class="n">2.</span><h3>The documents come first</h3><p>Contract, correspondence, certificates and notices are reviewed in full. The chronology is built before the argument.</p></div>
-      <div class="approach-item"><span class="n">3.</span><h3>The right forum, at the right time</h3><p>Adjudication, arbitration or court. Each has a different cost, speed and risk. The choice is made deliberately.</p></div>
-      <div class="approach-item"><span class="n">4.</span><h3>Direct access to the advocate</h3><p>Clients work with the advocate who will argue the matter, from first instructions to final hearing.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section principal" id="principal">
-  <div class="wrap principal-grid">
-    <div>
-      <p class="label">04 &nbsp;/&nbsp; Principal</p>
-      <h2 class="principal-name">Nivedha<br>Thiagarajan</h2>
-      <p class="principal-role">Advocate &amp; Solicitor, High Court of Malaya</p>
-      <hr class="principal-rule">
-      <div class="cred"><span class="k">Education</span><span>LL.B. (Hons), University of London</span></div>
-      <div class="cred"><span class="k">Qualification</span><span>Certificate in Legal Practice (CLP)</span></div>
-      <div class="cred"><span class="k">Practice</span><span>Litigation &middot; Arbitration &middot; Adjudication</span></div>
-      <div class="cred"><span class="k">Affiliation</span><span>A member of Hartamas Group Law Practice</span></div>
-    </div>
-    <div class="principal-bio">
-      <p>Nivedha acts in construction and engineering disputes across adjudication, arbitration and the courts.</p>
-      <p class="small">Her practice covers payment disputes under CIPAA, delay and liquidated damages, loss and expense, termination and the enforcement of decisions and awards. She acts for contractors, subcontractors, employers, developers and consultants.</p>
-      <p class="small">She writes <em>Nivedha at the Bar</em>, a weekly note on Malaysian construction law. Each issue takes one recent decision and sets out what it means for people who run projects.</p>
-      <div class="principal-links">
-        <a href="mailto:niv@nivedhalawchambers.com.my">Email Nivedha &rarr;</a>
-        <a href="articles.html">Read her writing &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="writing">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label label-red">05 &nbsp;/&nbsp; Writing</p>
-      <div>
-        <h2 class="section-title">Nivedha <span class="serif" style="font-style:italic;font-weight:400">at the</span> Bar.</h2>
-        <p class="section-intro">One case every Saturday. Malaysian construction law, set out plainly for contractors, employers and their advisers.</p>
-      </div>
-    </div>
-    <div class="writing-grid">
-      <a href="niv-at-the-bar-conditional-stay.html" class="article">
-        <p class="meta"><span>CIPAA s.16</span> &nbsp;·&nbsp; High Court</p>
+    <div class="pub-grid">
+      <a href="niv-at-the-bar-conditional-stay.html" class="story lead rv">
+        <div class="cover">
+          <svg viewBox="0 0 720 460" aria-hidden="true">
+            <rect width="720" height="460" fill="#19191b"/>
+            <g stroke="#3a3a3d" stroke-width="1">
+              <line x1="0" y1="115" x2="720" y2="115"/><line x1="0" y1="230" x2="720" y2="230"/><line x1="0" y1="345" x2="720" y2="345"/>
+              <line x1="180" y1="0" x2="180" y2="460"/><line x1="360" y1="0" x2="360" y2="460"/><line x1="540" y1="0" x2="540" y2="460"/>
+            </g>
+            <line x1="380" y1="150" x2="680" y2="150" stroke="#f8f8f7" stroke-width="2"/>
+            <line x1="530" y1="150" x2="530" y2="400" stroke="#f8f8f7" stroke-width="2"/>
+            <rect x="400" y="166" width="88" height="54" fill="none" stroke="#f8f8f7" stroke-width="1.5"/>
+            <rect x="572" y="166" width="88" height="96" fill="#b02418"/>
+            <rect x="490" y="400" width="80" height="6" fill="#f8f8f7"/>
+          </svg>
+          <div class="cover-txt">
+            <div class="cover-top"><span>Issue &middot; December 2026</span><span>High Court</span></div>
+            <div class="cover-big">RM9.1m<small>The price of pausing payment</small></div>
+          </div>
+        </div>
+        <p class="story-meta"><b>CIPAA s.16</b> &nbsp;·&nbsp; Conditional stay</p>
         <h3>A stay. But not a free pass.</h3>
         <p>Financial uncertainty alone did not justify an unconditional stay. The employer was ordered to deposit RM9.1 million with the AIAC or lose it.</p>
-        <span class="more">Read &rarr;</span>
+        <span class="more">Read the issue <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a href="articles.html" class="article">
-        <p class="meta"><span>CIPAA s.28</span> &nbsp;·&nbsp; Court of Appeal</p>
-        <h3>The extinguished shield</h3>
-        <p>An enforcement order depends on the adjudication decision. When the court reverses the decision on the merits, the order falls with it.</p>
-        <span class="more">Read &rarr;</span>
-      </a>
-      <a href="articles.html" class="article">
-        <p class="meta"><span>Arbitration</span> &nbsp;·&nbsp; Federal Court</p>
-        <h3>The Luxembourg factor</h3>
-        <p>One foreign party makes the whole arbitration international under s.2 of the Arbitration Act 2005. Governing law is irrelevant.</p>
-        <span class="more">Read &rarr;</span>
-      </a>
+
+      <div class="pub-side">
+        <a href="articles.html" class="story small rv">
+          <div class="cover light">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#ededeb"/>
+              <g fill="none" stroke="#19191b" stroke-width="1.5">
+                <path d="M60 300 A140 140 0 0 1 340 300"/>
+                <path d="M100 300 A100 100 0 0 1 300 300"/>
+                <path d="M140 300 A60 60 0 0 1 260 300"/>
+              </g>
+              <path d="M20 300 A180 180 0 0 1 200 120" fill="none" stroke="#b02418" stroke-width="3"/>
+              <path d="M214 121 A180 180 0 0 1 380 300" fill="none" stroke="#b02418" stroke-width="3" stroke-dasharray="6 10"/>
+            </svg>
+            <div class="cover-txt"><div class="cover-top"><span>22 Aug 2026</span></div><div class="cover-big">s.28</div></div>
+          </div>
+          <div>
+            <p class="story-meta"><b>CIPAA s.28</b> &nbsp;·&nbsp; Court of Appeal</p>
+            <h3>The extinguished shield</h3>
+            <p>An enforcement order depends on the adjudication decision. When the court reverses the decision on the merits, the order falls with it.</p>
+            <span class="more">Read <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="articles.html" class="story small rv">
+          <div class="cover paper">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#ffffff"/>
+              <g stroke="#dadad6" stroke-width="1">
+                <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+                <line x1="80" y1="0" x2="80" y2="300"/><line x1="160" y1="0" x2="160" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/><line x1="320" y1="0" x2="320" y2="300"/>
+              </g>
+              <g fill="#19191b"><rect x="160" y="120" width="80" height="60"/><rect x="80" y="180" width="80" height="60"/><rect x="240" y="60" width="80" height="60"/></g>
+              <rect x="320" y="180" width="80" height="60" fill="#b02418"/>
+            </svg>
+            <div class="cover-txt"><div class="cover-top"><span>8 Aug 2026</span></div><div class="cover-big">s.2</div></div>
+          </div>
+          <div>
+            <p class="story-meta"><b>Arbitration</b> &nbsp;·&nbsp; Federal Court</p>
+            <h3>The Luxembourg factor</h3>
+            <p>One foreign party makes the whole arbitration international under s.2 of the Arbitration Act 2005. Governing law is irrelevant.</p>
+            <span class="more">Read <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
     </div>
-    <div class="writing-foot">
-      <p>Fourteen issues and counting. <em>Every Saturday.</em></p>
-      <a href="articles.html" class="btn">The full archive</a>
+
+    <div class="pub-sign rv" id="subscribe">
+      <div>
+        <p class="label">Subscribe</p>
+        <h3>One case, <em>every Saturday</em>.</h3>
+        <p>CIPAA adjudication, arbitration and court decisions, and what each ruling means in practice. Free, and short enough to read over coffee. Unsubscribe at any time.</p>
+      </div>
+      <div class="pub-sign-actions">
+        <a href="https://lawgistics-newsletter.vercel.app/subscribe/nivedha-at-the-bar" class="btn btn-light" target="_blank" rel="noopener">Subscribe free <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a href="articles.html" class="ulink">Browse all fourteen issues</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="subscribe" id="subscribe">
-  <div class="wrap subscribe-grid">
-    <div>
-      <p class="label">The newsletter</p>
-      <h2>One case, <em>every Saturday</em>.</h2>
-      <p class="lede">Nivedha at the Bar takes one recent Malaysian construction decision each week and sets out what it means for people who run projects. Free, and short enough to read over coffee.</p>
-    </div>
-    <div class="subscribe-card">
-      <ul>
-        <li>CIPAA adjudication, arbitration and court decisions</li>
-        <li>What each ruling means in practice</li>
-        <li>Delivered to your inbox every Saturday</li>
-      </ul>
-      <a href="https://lawgistics-newsletter.vercel.app/subscribe/nivedha-at-the-bar" class="btn" target="_blank" rel="noopener">Subscribe free &rarr;</a>
-      <p class="fine">Unsubscribe at any time.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contact">
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div>
-      <p class="label label-red">06 &nbsp;/&nbsp; Enquiries</p>
-      <h2 class="section-title" style="margin-top:22px">Tell us about<br>the matter.</h2>
-      <p class="section-intro">Set out the contract, the parties and what has happened so far. If there is a deadline under CIPAA, the contract or a court order, please say so.</p>
-      <div class="contact-details">
-        <div class="contact-row"><span class="k">Email</span><a href="mailto:niv@nivedhalawchambers.com.my">niv@nivedhalawchambers.com.my</a></div>
-        <div class="contact-row"><span class="k">Telephone</span><a href="tel:+601124211093">+60 11-2421 1093</a></div>
+      <p class="label label-red rv">05 &nbsp;/&nbsp; Enquiries</p>
+      <h2 class="rv" id="contact-title">Tell us about<br>the matter.</h2>
+      <p class="sec-intro rv">Set out the contract, the parties and what has happened so far. If there is a deadline under CIPAA, the contract or a court order, please say so.</p>
+      <div class="contact-details rv">
+        <div class="contact-row"><span class="k">Email</span><a class="ulink" href="mailto:niv@nivedhalawchambers.com.my">niv@nivedhalawchambers.com.my</a></div>
+        <div class="contact-row"><span class="k">Telephone</span><a class="ulink" href="tel:+601124211093">+60 11-2421 1093</a></div>
         <div class="contact-row"><span class="k">Chambers</span><span>29-2, Plaza Crystalville 1<br>Jalan 22A/70A, Desa Sri Hartamas<br>50480 Kuala Lumpur</span></div>
       </div>
     </div>
 
-    <form name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-website">
+    <form class="enq rv" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="enquiry">
       <p class="hidden"><label>Leave this empty <input name="company-website"></label></p>
       <p class="form-title">Enquiry form</p>
       <p class="form-sub">Please do not include confidential documents at this stage.</p>
       <div class="row2">
-        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-org">Company</label><input id="f-org" name="company" type="text" autocomplete="organization"></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-phone">Telephone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="row2">
@@ -708,9 +806,9 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
           </select>
         </div>
       </div>
-      <div class="field"><label for="f-msg">Brief outline</label><textarea id="f-msg" name="message" required></textarea></div>
+      <div class="field"><label for="f-msg">Brief outline <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
       <label class="consent"><input type="checkbox" name="acknowledged" required> I understand that sending this enquiry does not create a lawyer–client relationship.</label>
-      <button type="submit" class="btn">Send enquiry</button>
+      <button type="submit" class="btn">Send enquiry <span class="arr" aria-hidden="true">&rarr;</span></button>
       <p class="form-note">We will confirm whether we are able to act once a conflict check has been completed.</p>
     </form>
   </div>
@@ -722,17 +820,17 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <p class="footer-logo"><img src="nlc-logo.png" alt="NLC" width="96" height="87"></p>
+        <p class="footer-logo"><img src="nlc-logo.png" alt="NLC" width="84" height="76" loading="lazy"></p>
         <p class="footer-mark">Nivedha Law Chambers</p>
         <hr class="footer-mark-rule">
         <p class="footer-sub">ADVOCATES &amp; SOLICITORS</p>
       </div>
       <div class="footer-col">
-        <p class="label">Chambers</p>
+        <span class="label">Chambers</span>
         <p>29-2, Plaza Crystalville 1<br>Jalan 22A/70A, Desa Sri Hartamas<br>50480 Kuala Lumpur</p>
       </div>
       <div class="footer-col">
-        <p class="label">Contact</p>
+        <span class="label">Contact</span>
         <a href="mailto:niv@nivedhalawchambers.com.my">niv@nivedhalawchambers.com.my</a>
         <a href="tel:+601124211093">+60 11-2421 1093</a>
         <a href="articles.html">Nivedha at the Bar</a>
@@ -743,6 +841,7 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
       <div>
         <p>The content of this website is for general information only and is not legal advice. No lawyer–client relationship is formed by using this site or by sending an enquiry.</p>
         <p>A member of Hartamas Group Law Practice.</p>
+        <p>Architectural photography by Lena Laurentez, Norbert Velescu and Nick Fewings on Unsplash. Images are illustrative and do not depict the firm's premises or any client project.</p>
       </div>
       <p>&copy; 2026 Nivedha Law Chambers</p>
     </div>
@@ -751,34 +850,80 @@ header.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); background: 
 
 <script>
 (function () {
-  var header = document.querySelector('header');
-  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop = window.matchMedia('(min-width: 1001px)');
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var header = document.querySelector('header.site');
+  function onHeader() { header.classList.toggle('scrolled', window.scrollY > 8); }
 
-  var groups = [
-    '.strip-item', '.section-head', '.practice', '.client', '.approach-item',
-    '.principal-grid > *', '.article', '.writing-foot', '.subscribe-grid > *',
-    '.contact-grid > *', '.footer-grid > *', '.footer-legal'
-  ];
-  groups.forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (el) {
-      var sibs = [].filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
-      el.classList.add('reveal');
-      el.style.setProperty('--d', (sibs.indexOf(el) * 110) + 'ms');
+  /* Accordion: open by default in HTML so content survives without JS */
+  var btns = [].slice.call(document.querySelectorAll('.acc-btn'));
+  function setAcc(btn, open) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.classList.toggle('open', open);
+    panel.querySelector('.acc-inner').toggleAttribute('inert', !open);
+  }
+  btns.forEach(function (b, i) {
+    setAcc(b, i === 0);
+    b.addEventListener('click', function () { setAcc(b, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+  document.querySelectorAll('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var b = document.getElementById(a.getAttribute('data-open') + '-btn');
+      if (b) setAcc(b, true);
     });
   });
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  /* Reveals */
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  rvs.forEach(function (el) {
+    var sibs = [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('rv'); });
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 4) * 80 + 'ms');
+  });
+  var rules = [].slice.call(document.querySelectorAll('.rv-rule'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    rvs.concat(rules).forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    rvs.concat(rules).forEach(function (el) { io.observe(el); });
+    setTimeout(function () { rvs.concat(rules).forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); }); }, 2500);
+  }
+
+  /* Approach: active step + progress line */
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var list = document.getElementById('steps');
+  var prog = list.querySelector('.prog');
+  if ('IntersectionObserver' in window && !reduce) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+    steps.forEach(function (s) { so.observe(s); });
+  } else { steps.forEach(function (s) { s.classList.add('active'); }); }
+
+  /* Frame expansion + progress, rAF throttled */
+  var frame = document.getElementById('frame');
+  var ticking = false;
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function update() {
+    ticking = false;
+    onHeader();
+    if (reduce || !desktop.matches) { frame.style.removeProperty('--ix'); frame.style.removeProperty('--iy'); prog.style.removeProperty('--p'); return; }
+    var vh = window.innerHeight;
+    var fr = frame.getBoundingClientRect();
+    var t = clamp((vh - fr.top) / (vh * 0.85));
+    frame.style.setProperty('--ix', ((1 - t) * 7).toFixed(2) + '%');
+    frame.style.setProperty('--iy', ((1 - t) * 5).toFixed(2) + '%');
+    var lr = list.getBoundingClientRect();
+    prog.style.setProperty('--p', clamp((vh * 0.55 - lr.top) / lr.height).toFixed(3));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
-
 </body>
 </html>
