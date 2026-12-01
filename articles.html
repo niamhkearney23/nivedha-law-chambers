@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivedha at the Bar — Archive</title>
+<meta name="description" content="Nivedha at the Bar — a weekly read on Malaysian construction law. CIPAA, adjudication, arbitration, and infrastructure disputes. By Nivedha Thiagarajan, Nivedha Law Chambers, Kuala Lumpur.">
+<meta name="keywords" content="Nivedha Thiagarajan, Nivedha Law Chambers, construction law Malaysia, CIPAA, adjudication, arbitration, Malaysian construction law, Hartamas">
+<meta name="geo.region" content="MY-14">
+<meta name="geo.placename" content="Kuala Lumpur, Malaysia">
+<meta name="geo.position" content="3.1390;101.6869">
+<meta property="og:title" content="Nivedha at the Bar — Archive">
+<meta property="og:description" content="A weekly read on Malaysian construction law. CIPAA, adjudication, arbitration, infrastructure disputes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f8f8f7;
+  --surface:   #ededeb;
+  --card:      #f8f8f7;
+  --text:      #19191b;
+  --muted:     #5d5d58;
+  --faint:     #8a8a84;
+  --accent:    #b02418;
+  --gold:      #b02418;
+  --border:    #dadad6;
+  --rule:      #dadad6;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.nav-logo em {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15px;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-subscribe {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 7px 18px;
+  font-size: 9px !important;
+  letter-spacing: 0.2em !important;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+.nav-subscribe:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 90px 48px 80px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(176,36,24,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-ornament {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 240px;
+  height: 240px;
+  opacity: 0.045;
+}
+.hero-inner { position: relative; max-width: 680px; }
+.hero-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.hero-eyebrow span { color: var(--faint); }
+h1.masthead {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 92px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+h1.masthead em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -2px;
+}
+.hero-rule {
+  width: 44px;
+  border: 0;
+  border-top: 2px solid var(--accent);
+  margin: 0 0 22px;
+}
+.hero-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+/* ISSUES SECTION */
+.issues-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 48px 100px;
+}
+.section-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 48px;
+}
+.issues-list { display: flex; flex-direction: column; }
+
+/* ISSUE ROW */
+a.issue-row {
+  display: grid;
+  grid-template-columns: 68px 1fr 180px;
+  gap: 0;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+  transition: background 0.2s;
+  position: relative;
+}
+a.issue-row:last-child { border-bottom: 1px solid var(--border); }
+a.issue-row:hover { background: rgba(255,255,255,0.015); }
+a.issue-row:hover .issue-arrow { opacity: 1; transform: translateX(4px); }
+a.issue-row:hover .issue-title { color: var(--accent); }
+
+.issue-date {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 4px;
+  line-height: 1.6;
+}
+.issue-main { padding: 0 32px 0 0; }
+.issue-tag {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.issue-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.issue-desc {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.issue-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.issue-photo-wrap {
+  width: 160px;
+  height: 100px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.issue-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) sepia(55%) contrast(1.12) brightness(0.78);
+  transition: filter 0.35s ease;
+}
+a.issue-row:hover .issue-photo-wrap img { filter: grayscale(60%) sepia(30%) contrast(1.05) brightness(0.92); }
+.issue-arrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+  align-self: flex-end;
+}
+
+/* CTA STRIP */
+.cta-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 48px;
+  text-align: center;
+}
+.cta-ornament {
+  font-size: 20px;
+  color: var(--faint);
+  margin-bottom: 20px;
+  letter-spacing: 8px;
+}
+.cta-heading {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.cta-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.cta-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,169,110,0.3);
+  padding: 7px 18px;
+  border-radius: 2px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 52px 48px 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.footer-name {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+}
+.footer-rule {
+  width: 32px;
+  border: 0;
+  border-top: 1.5px solid var(--accent);
+  margin: 0 0 14px;
+}
+.footer-label {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.footer-contact {
+  font-size: 12px;
+  line-height: 2;
+  color: var(--muted);
+}
+.footer-contact a { color: var(--muted); }
+.footer-contact a:hover { color: var(--text); }
+.footer-practice {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-top: 20px;
+}
+.footer-practice span { color: var(--accent); margin: 0 6px; }
+.footer-disclaimer {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--faint);
+  margin-top: 32px;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .hero { padding: 60px 20px 56px; }
+  h1.masthead { font-size: 58px; letter-spacing: -2px; }
+  .hero-ornament { display: none; }
+  .issues-wrap { padding: 48px 20px 72px; }
+  a.issue-row { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+  .issue-date { margin-bottom: 0; }
+  .issue-main { padding: 0; }
+  .issue-side { flex-direction: row; align-items: flex-end; }
+  .issue-photo-wrap { width: 100%; height: 160px; }
+  footer { grid-template-columns: 1fr; padding: 40px 20px; }
+  .footer-disclaimer { grid-column: 1; }
+  .cta-strip { padding: 48px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Nivedha <em>at the Bar</em></span>
+  <div class="nav-links">
+    <a href="index.html">Chambers</a>
+    <a href="index.html#contact">Enquiries</a>
+    <a href="https://nivedhaatthebarnewsletter.netlify.app" class="nav-subscribe" target="_blank">Subscribe</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <!-- Floral SVG watermark -->
+  <svg class="hero-ornament" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="70" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="30" stroke="white" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.5"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.5"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="white" stroke-width="0.5"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="white" stroke-width="0.5"/>
+    <ellipse cx="100" cy="100" rx="90" ry="40" stroke="white" stroke-width="0.4"/>
+    <ellipse cx="100" cy="100" rx="40" ry="90" stroke="white" stroke-width="0.4"/>
+    <ellipse cx="100" cy="100" rx="90" ry="40" stroke="white" stroke-width="0.4" transform="rotate(45 100 100)"/>
+    <ellipse cx="100" cy="100" rx="90" ry="40" stroke="white" stroke-width="0.4" transform="rotate(-45 100 100)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Saturday Soliloquies <span>·</span> Malaysian Construction Law</p>
+    <h1 class="masthead">Nivedha<br><em>at the Bar</em></h1>
+    <hr class="hero-rule">
+    <p class="hero-desc">A weekly read on Malaysian construction law — covering cases on construction and engineering disputes, infrastructure projects, and updates in litigation practice. Written by a lawyer for professionals across the construction, engineering, and infrastructure sectors.</p>
+  </div>
+</section>
+
+<section class="issues-wrap" id="archive">
+  <p class="section-label">⁂ &nbsp; Every Publication</p>
+  <div class="issues-list">
+
+    <a href="niv-at-the-bar-conditional-stay.html" class="issue-row">
+      <div class="issue-date">Dec<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Section 16 &middot; Conditional Stay &middot; High Court</p>
+        <p class="issue-title">A Stay. But Not a Free Pass.</p>
+        <p class="issue-desc">The conditional stay balancing act: why financial uncertainty alone did not justify an unconditional stay. Employer required to deposit RM9,135,151.96 with the AIAC within 14 days or the stay lapses automatically. <em>Webest Sdn Bhd v Wycom Construction Sdn Bhd</em> [2026] MLJU 4660.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1004/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">22 Aug<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Insolvency &middot; Enforcement &middot; Court of Appeal</p>
+        <p class="issue-title">The Extinguished Shield: When a Court Judgment Ends the Life of an Adjudication Decision</p>
+        <p class="issue-desc">Court of Appeal rules that a s28 Enforcement Order is parasitic on the Adjudication Decision — when the court reverses the underlying decision on the merits, the enforcement order falls with it.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1010/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">15 Aug<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Liquidated Damages &middot; Certificate &middot; High Court</p>
+        <p class="issue-title">The Certificate You Did Not Issue: Why the LD Machinery Must Run All the Way Through</p>
+        <p class="issue-desc">High Court holds that each Extension of Time requires a fresh Certificate of Non-Completion under PAM Contract 2006 Clause 22.3 — omit the certificate and your Liquidated Damages defence disappears in adjudication and on enforcement.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1013/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">8 Aug<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">Arbitration &middot; International Arbitration &middot; Federal Court &middot; Arbitration Act 2005</p>
+        <p class="issue-title">The Luxembourg Factor: How One Foreign Guarantor Closed the Door on Malaysian Court Intervention</p>
+        <p class="issue-desc">Federal Court holds that one foreign party in an arbitration agreement makes the entire arbitration international under s2 Arbitration Act 2005 — the definition is exhaustive, and governing law is irrelevant.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1015/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">27 Jun<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Jurisdiction &middot; Late Payment Interest</p>
+        <p class="issue-title">You Cannot Adjudicate Pure Interest: The Jurisdictional Limits of CIPAA Once the Principal Is Paid</p>
+        <p class="issue-desc">Court of Appeal rules that late payment interest on settled certificates falls outside CIPAA — once the principal is paid, the adjudicator has no jurisdiction over what remains.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1018/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">13 Jun<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">Construction &middot; Loss &amp; Expense &middot; Notice Requirements &middot; High Court</p>
+        <p class="issue-title">The Notice That Wasn't: How Procedural Non-Compliance Dismantled a RM66 Million Claim</p>
+        <p class="issue-desc">High Court dismisses prolongation claims for missing the one-month Clause 44 notice window — while the prevention principle wipes out most of the employer's LAD counterclaim.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1023/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">6 Jun<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">Construction &middot; Prevention Principle &middot; Time at Large &middot; Federal Court</p>
+        <p class="issue-title">You Cannot Claim LAD for a Delay You Caused: The Prevention Principle in Action</p>
+        <p class="issue-desc">Federal Court holds that an employer who orders extra work without an EOT clause loses the right to liquidated damages entirely — time goes at large.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1026/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">6 Jun<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Section 30 &middot; Direct Payment &middot; Court of Appeal</p>
+        <p class="issue-title">The Limits of Direct Payment: Section 30 and the "Due or Payable" Trap</p>
+        <p class="issue-desc">Court of Appeal confirms that Section 30 is strictly bounded by what is certified at the moment the demand is served. A valid adjudication decision is not enough on its own.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1028/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">23 May<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Adjudication &middot; Judicial Review &middot; Federal Court</p>
+        <p class="issue-title">The AIAC's "Invisible Shield": Why Judicial Review Cannot Bypass Statutory Immunity</p>
+        <p class="issue-desc">Federal Court confirms the AIAC's immunity covers domestic CIPAA adjudication and extends to judicial review proceedings.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1033/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">9 May<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">Construction &middot; Termination &middot; LAD &middot; Court of Appeal</p>
+        <p class="issue-title">Termination Justified: When LAD Follows the Contractor Out the Door</p>
+        <p class="issue-desc">Court of Appeal restores a RM23.3 million LAD award — termination for failing to proceed regularly and diligently does not extinguish the delay claim.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1036/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">2 May<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Natural Justice &middot; Adjudication Response &middot; Federal Court</p>
+        <p class="issue-title">The Respondent's Second Chance: Raising New Defences in Adjudication</p>
+        <p class="issue-desc">Federal Court holds that a respondent is not capped by the Payment Response — natural justice requires the Adjudication Response to remain open.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1043/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">25 Apr<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Adjudicator Jurisdiction &middot; Payment Claim</p>
+        <p class="issue-title">The Adjudicator's Boundary: Why Jurisdiction Cannot Be Rescued from Outside the Claim</p>
+        <p class="issue-desc">An adjudicator cannot import materials outside the Payment Claim to shore up a deficient claim — jurisdiction is bounded by the claim documents.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1047/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">18 Apr<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">CIPAA &middot; Enforcement &middot; Section 16 Stay</p>
+        <p class="issue-title">The Point of No Return: Why You Cannot Stay an Adjudication Decision After Enforcement</p>
+        <p class="issue-desc">Once an enforcement order is granted under s28 CIPAA, the s16 stay mechanism is spent. You cannot undo what you allowed to be done.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1052/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+    <a href="#" class="issue-row">
+      <div class="issue-date">11 Apr<br>2026</div>
+      <div class="issue-main">
+        <p class="issue-tag">Arbitration &middot; JID &middot; Section 10 AA 2005</p>
+        <p class="issue-title">The Arbitration Clause That Survived a Judgment in Default</p>
+        <p class="issue-desc">Section 10 AA 2005 is mandatory — an arbitration clause survives a JID, and a party who agreed to arbitrate will be held to it.</p>
+      </div>
+      <div class="issue-side">
+        <div class="issue-photo-wrap"><img src="https://picsum.photos/id/1057/480/320" alt=""></div>
+        <span class="issue-arrow">Read &rarr;</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="cta-strip">
+  <p class="cta-ornament">⁂</p>
+  <h2 class="cta-heading">Every Saturday, one case.</h2>
+  <p class="cta-sub">Malaysian construction law, clearly explained. Free.</p>
+  <a href="https://nivedhaatthebarnewsletter.netlify.app" class="cta-badge" target="_blank">Subscribe &rarr;</a>
+</div>
+
+<footer id="about">
+  <div class="footer-left">
+    <p class="footer-name">Nivedha<br>Law Chambers</p>
+    <hr class="footer-rule">
+    <p class="footer-label">Advocates &amp; Solicitors</p>
+    <p class="footer-practice">Litigation <span>&#9632;</span> Arbitration <span>&#9632;</span> Adjudication</p>
+    <p style="font-size:11px;color:var(--faint);margin-top:14px;font-family:'EB Garamond',Georgia,serif;font-style:italic">A member of Hartamas Group Law Practice</p>
+  </div>
+  <div class="footer-right">
+    <div class="footer-contact">
+      <strong style="font-size:14px;font-weight:500;color:var(--text)">Nivedha Thiagarajan</strong><br>
+      <span style="color:var(--faint);font-size:11px">LL.B. (Hons) London, CLP</span><br>
+      <a href="mailto:niv@nivedhalawchambers.com.my">niv@nivedhalawchambers.com.my</a><br>
+      <a href="tel:+601124211093">+60 11-2421 1093</a><br>
+      <span style="color:var(--faint);font-size:11px;line-height:1.8;display:block;margin-top:4px">29-2, Plaza Crystalville 1,<br>Jalan 22A/70A, Desa Sri Hartamas,<br>50480 Kuala Lumpur</span>
+    </div>
+  </div>
+  <p class="footer-disclaimer">All content published herein is provided for educational and informational purposes only and does not constitute legal or professional advice in any form or in relation to any specific matter. While reasonable efforts have been made to ensure accuracy, the author does not warrant or guarantee the completeness or correctness of the content and expressly disclaims all liability for any loss or damage arising from any reliance placed on, or use made of, any part of the content. &nbsp;&nbsp; &copy; Nivedha Law Chambers 2026</p>
+</footer>
+
+</body>
+</html>
