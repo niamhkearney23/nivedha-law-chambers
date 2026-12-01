@@ -360,7 +360,27 @@ footer {
   .footer-disclaimer { grid-column: 1; }
   .cta-strip { padding: 48px 20px; }
 }
+
+/* MOTION */
+:root { --ease: cubic-bezier(.16,.84,.24,1); }
+nav { transition: box-shadow .4s var(--ease); }
+nav.scrolled { box-shadow: 0 10px 30px -18px rgba(25,25,27,.35); }
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.js .hero-eyebrow { animation: rise 1s var(--ease) .1s both; }
+.js h1.masthead { animation: rise 1.1s var(--ease) .22s both; }
+.js .hero-rule { transform-origin: left; animation: draw 1.1s var(--ease) .6s both; }
+.js .hero-desc { animation: rise 1s var(--ease) .5s both; }
+.issue-photo-wrap img { transition: filter .35s ease, transform .9s var(--ease); }
+a.issue-row:hover .issue-photo-wrap img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .hero-eyebrow, .js h1.masthead, .js .hero-rule, .js .hero-desc { animation: none; }
+}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -613,6 +633,25 @@ footer {
   </div>
   <p class="footer-disclaimer">All content published herein is provided for educational and informational purposes only and does not constitute legal or professional advice in any form or in relation to any specific matter. While reasonable efforts have been made to ensure accuracy, the author does not warrant or guarantee the completeness or correctness of the content and expressly disclaims all liability for any loss or damage arising from any reliance placed on, or use made of, any part of the content. &nbsp;&nbsp; &copy; Nivedha Law Chambers 2026</p>
 </footer>
+
+<script>
+(function () {
+  var nav = document.querySelector('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  ['.section-label', '.issue-row', '.cta-strip > *', 'footer > *'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', (sel === '.issue-row' ? 0 : i * 110) + 'ms');
+    });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
 
 </body>
 </html>
