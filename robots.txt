@@ -1,5 +1,7 @@
 # Nivedha Law Chambers
+# Content signals (contentsignals.org): appear in search and AI answers; no AI model training
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /thanks.html
 

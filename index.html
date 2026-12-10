@@ -1001,23 +1001,23 @@ footer { background: var(--ink); color: #c6c6c0; padding: 80px 0 40px; }
       </div>
     </div>
 
-    <form class="enq rv" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-website">
+    <form class="enq rv" name="enquiry" toolname="send_enquiry" tooldescription="Send an enquiry about a construction dispute to Nivedha Law Chambers. Requires name, email, a brief outline and acknowledgement that no lawyer-client relationship is created." method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="enquiry">
       <p class="hidden"><label>Leave this empty <input name="company-website"></label></p>
       <p class="form-title">Enquiry form</p>
       <p class="form-sub">Please do not include confidential documents at this stage.</p>
       <div class="row2">
-        <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-org">Company</label><input id="f-org" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" toolparamdescription="Full name of the person making the enquiry" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Company</label><input id="f-org" toolparamdescription="Company name, if any" name="company" type="text" autocomplete="organization"></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-phone">Telephone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" toolparamdescription="Email address for the reply" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Telephone</label><input id="f-phone" toolparamdescription="Telephone number, optional" name="phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="row2">
         <div class="field">
           <label for="f-role">You are</label>
-          <select id="f-role" name="role">
+          <select id="f-role" toolparamdescription="The enquirer's role: Contractor, Subcontractor, Employer / Developer, Consultant or Other" name="role">
             <option value="">Select</option>
             <option>Contractor</option>
             <option>Subcontractor</option>
@@ -1028,7 +1028,7 @@ footer { background: var(--ink); color: #c6c6c0; padding: 80px 0 40px; }
         </div>
         <div class="field">
           <label for="f-matter">Matter</label>
-          <select id="f-matter" name="matter">
+          <select id="f-matter" toolparamdescription="Type of matter: CIPAA adjudication, Arbitration, Court proceedings, Contract advice or Other" name="matter">
             <option value="">Select</option>
             <option>CIPAA adjudication</option>
             <option>Arbitration</option>
@@ -1038,7 +1038,7 @@ footer { background: var(--ink); color: #c6c6c0; padding: 80px 0 40px; }
           </select>
         </div>
       </div>
-      <div class="field"><label for="f-msg">Brief outline <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+      <div class="field"><label for="f-msg">Brief outline <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" toolparamdescription="Brief outline: the contract, the parties, what has happened and any deadline. No confidential documents." name="message" required></textarea></div>
       <label class="consent"><input type="checkbox" name="acknowledged" required> I understand that sending this enquiry does not create a lawyer–client relationship.</label>
       <button type="submit" class="btn">Send enquiry <span class="arr" aria-hidden="true">&rarr;</span></button>
       <p class="form-note">We will confirm whether we are able to act once a conflict check has been completed.</p>
